@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+*.class
+
+# IDE/cache folders
+.vs/
+.vscode/
+
+# Temporary document extraction/build folders
+Lab3DocxTemp/
+Lab4DocxTemp/
+**/DocxTemp/
+**/WeekReportDocxTemp/
+**/*DocxTemp/
+
+# OS/editor noise
+Thumbs.db
+desktop.ini
+*.tmp
+*.log

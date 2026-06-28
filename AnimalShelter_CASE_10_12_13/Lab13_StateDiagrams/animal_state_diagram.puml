@@ -1,0 +1,16 @@
+@startuml
+[*] --> Registered : зарегистрировать животное
+
+Registered --> Quarantine : первичный осмотр
+Quarantine --> Treatment : выявлены заболевания
+Quarantine --> Available : животное здорово
+Treatment --> Available : лечение завершено
+
+Available --> Reserved : заявка одобрена
+Reserved --> Available : заявитель отказался
+Reserved --> Adopted : договор подписан
+
+Available --> Archived : животное выбыло по иной причине
+Adopted --> Archived : закрыть карточку
+Archived --> [*]
+@enduml

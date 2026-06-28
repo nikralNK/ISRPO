@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTravel.me — учебный прототип</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">YouTravel.me</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#catalog">Путешествия</a>
+      <a href="#how">Как это работает</a>
+      <a href="#journal">Журнал</a>
+      <a href="#login">Вход</a>
+    </nav>
+    <a class="button button-small" href="#quiz">Подберите мне тур</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Авторские туры по всему миру</p>
+        <h1>Найдите путешествие, которое хочется вспоминать</h1>
+        <p class="hero-copy">Прототип главной страницы маркетплейса авторских туров: поиск, подборки направлений, карточки туров и быстрый переход к бронированию.</p>
+        <form class="search-panel" aria-label="Поиск тура">
+          <label>
+            <span>Куда</span>
+            <input type="text" value="Байкал" aria-label="Направление">
+          </label>
+          <label>
+            <span>Когда</span>
+            <input type="text" value="Июль 2026" aria-label="Дата">
+          </label>
+          <label>
+            <span>Формат</span>
+            <select aria-label="Тип тура">
+              <option>В небольшой группе</option>
+              <option>Индивидуальный</option>
+              <option>Выходного дня</option>
+            </select>
+          </label>
+          <button type="button">Найти туры</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Преимущества">
+      <article>
+        <strong>Безопасная оплата</strong>
+        <span>Бронирование через защищенную систему</span>
+      </article>
+      <article>
+        <strong>4 000 гидов</strong>
+        <span>Проверенные тревел-эксперты</span>
+      </article>
+      <article>
+        <strong>5 000+ туров</strong>
+        <span>Гарантированные отправления</span>
+      </article>
+      <article>
+        <strong>Небольшие группы</strong>
+        <span>Комфортная атмосфера поездки</span>
+      </article>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="section-heading">
+        <p class="eyebrow">Каталог</p>
+        <h2>Популярные направления</h2>
+      </div>
+      <div class="tabs" aria-label="Категории туров">
+        <button class="active" type="button">Все</button>
+        <button type="button">Россия</button>
+        <button type="button">Азия</button>
+        <button type="button">Европа</button>
+        <button type="button">Горящие</button>
+      </div>
+      <div class="tour-grid">
+        <article class="tour-card lake">
+          <div class="card-image"></div>
+          <div class="card-body">
+            <span class="tag">Россия</span>
+            <h3>Лед Байкала и остров Ольхон</h3>
+            <p>6 дней, малая группа, трансфер и экскурсии включены.</p>
+            <div class="card-footer">
+              <strong>от 72 000 ₽</strong>
+              <a href="#tour">Подробнее</a>
+            </div>
+          </div>
+        </article>
+        <article class="tour-card desert">
+          <div class="card-image"></div>
+          <div class="card-body">
+            <span class="tag">Марокко</span>
+            <h3>Пустыня, города и Атласские горы</h3>
+            <p>8 дней с тревел-экспертом и насыщенным маршрутом.</p>
+            <div class="card-footer">
+              <strong>от 115 000 ₽</strong>
+              <a href="#tour">Подробнее</a>
+            </div>
+          </div>
+        </article>
+        <article class="tour-card mountains">
+          <div class="card-image"></div>
+          <div class="card-body">
+            <span class="tag">Грузия</span>
+            <h3>Казбек, Тбилиси и винные долины</h3>
+            <p>7 дней: горы, гастрономия и камерная группа.</p>
+            <div class="card-footer">
+              <strong>от 86 000 ₽</strong>
+              <a href="#tour">Подробнее</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section muted" id="how">
+      <div class="section-heading">
+        <p class="eyebrow">Сценарий</p>
+        <h2>Как работает прототип</h2>
+      </div>
+      <div class="steps">
+        <article><span>1</span><p>Пользователь вводит направление, дату и формат поездки.</p></article>
+        <article><span>2</span><p>Смотрит карточки туров и сравнивает цену, длительность и маршрут.</p></article>
+        <article><span>3</span><p>Переходит на страницу тура и нажимает кнопку бронирования.</p></article>
+      </div>
+    </section>
+
+    <section class="tour-detail" id="tour">
+      <div class="tour-photo mountains"></div>
+      <div class="tour-info">
+        <p class="eyebrow">Карточка тура</p>
+        <h2>Казбек, Тбилиси и винные долины</h2>
+        <p>Пример детальной страницы: крупное изображение, краткое описание маршрута, параметры поездки, цена и основная кнопка действия.</p>
+        <ul>
+          <li>7 дней и 6 ночей</li>
+          <li>Группа до 12 человек</li>
+          <li>Чат с тревел-экспертом</li>
+        </ul>
+        <a class="button" href="#booking">Забронировать</a>
+      </div>
+    </section>
+
+    <section class="section" id="journal">
+      <div class="section-heading">
+        <p class="eyebrow">Контент</p>
+        <h2>Журнал о путешествиях</h2>
+      </div>
+      <div class="journal-grid">
+        <article><span>27 мая 2026</span><h3>Как выбрать авторский тур</h3></article>
+        <article><span>25 июн 2026</span><h3>Куда поехать летом</h3></article>
+        <article><span>24 июн 2026</span><h3>Подготовка к поездке</h3></article>
+      </div>
+    </section>
+
+    <section class="section cta-row" id="quiz">
+      <div>
+        <p class="eyebrow">Подбор тура</p>
+        <h2>Поможем выбрать маршрут</h2>
+        <p>Этот блок имитирует экран квиза в Figma: пользователь оставляет предпочтения, а сервис предлагает подходящие туры.</p>
+      </div>
+      <a class="button" href="#booking">Оставить заявку</a>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div>
+        <p class="eyebrow">Заявка</p>
+        <h2>Бронирование тура</h2>
+        <p>В реальном прототипе этот фрейм можно открыть как overlay поверх страницы тура.</p>
+      </div>
+      <form class="booking-form">
+        <input type="text" value="Имя пользователя" aria-label="Имя">
+        <input type="tel" value="+7 900 000-00-00" aria-label="Телефон">
+        <button type="button">Отправить</button>
+      </form>
+    </section>
+
+    <section class="section login-note" id="login">
+      <strong>Вход в аккаунт</strong>
+      <span>Служебный экран прототипа: здесь может быть форма авторизации пользователя.</span>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>YouTravel.me prototype</strong>
+    <span>Учебный макет для лабораторной работы №4</span>
+  </footer>
+</body>
+</html>

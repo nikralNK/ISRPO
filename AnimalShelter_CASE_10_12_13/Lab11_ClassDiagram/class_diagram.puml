@@ -1,0 +1,122 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Animal {
+  - id: int
+  - name: string
+  - species: string
+  - breed: string
+  - age: int
+  - status: AnimalStatus
+  + updateStatus(status: AnimalStatus): void
+  + getShortInfo(): string
+}
+
+class MedicalRecord {
+  - id: int
+  - diagnosis: string
+  - treatment: string
+  - vaccinationDate: Date
+  - nextVisitDate: Date
+  + addVisit(note: string): void
+  + updateTreatment(treatment: string): void
+}
+
+class AdoptionApplication {
+  - id: int
+  - createdAt: Date
+  - status: ApplicationStatus
+  - comment: string
+  + submit(): void
+  + approve(): void
+  + reject(reason: string): void
+}
+
+class User {
+  - id: int
+  - fullName: string
+  - phone: string
+  - email: string
+  + updateContacts(phone: string, email: string): void
+}
+
+class Adopter {
+  - address: string
+  - housingType: string
+  + fillApplication(): AdoptionApplication
+}
+
+class Staff {
+  - position: string
+  + reviewApplication(application: AdoptionApplication): void
+  + scheduleMeeting(application: AdoptionApplication): void
+}
+
+class Veterinarian {
+  - licenseNumber: string
+  + createMedicalRecord(animal: Animal): MedicalRecord
+  + planVisit(record: MedicalRecord): void
+}
+
+class Volunteer {
+  - availableDays: string
+  + createVolunteerRequest(): void
+}
+
+class Donation {
+  - id: int
+  - amount: decimal
+  - date: Date
+  - status: PaymentStatus
+  + confirmPayment(): void
+}
+
+class Shelter {
+  - id: int
+  - name: string
+  - address: string
+  - phone: string
+  + addAnimal(animal: Animal): void
+  + createReport(): string
+}
+
+enum AnimalStatus {
+  InShelter
+  Reserved
+  Adopted
+  Treatment
+}
+
+enum ApplicationStatus {
+  Draft
+  Submitted
+  InReview
+  Approved
+  Rejected
+  Closed
+}
+
+enum PaymentStatus {
+  Created
+  Paid
+  Canceled
+}
+
+User <|-- Adopter
+User <|-- Staff
+User <|-- Veterinarian
+User <|-- Volunteer
+
+Shelter "1" o-- "many" Animal
+Animal "1" o-- "1" MedicalRecord
+Adopter "1" --> "many" AdoptionApplication
+AdoptionApplication "many" --> "1" Animal
+Staff "1" --> "many" AdoptionApplication
+Veterinarian "1" --> "many" MedicalRecord
+User "1" --> "many" Donation
+
+Animal --> AnimalStatus
+AdoptionApplication --> ApplicationStatus
+Donation --> PaymentStatus
+
+@enduml

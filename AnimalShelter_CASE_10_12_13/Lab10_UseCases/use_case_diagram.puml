@@ -1,0 +1,51 @@
+@startuml
+left to right direction
+
+actor "Посетитель сайта" as Visitor
+actor "Потенциальный\nусыновитель" as Adopter
+actor "Сотрудник приюта" as Staff
+actor "Ветеринар" as Vet
+actor "Волонтер" as Volunteer
+actor "Администратор" as Admin
+actor "Платежная система" as Payment
+
+rectangle "Информационная система приюта для животных" {
+  usecase "Просмотреть каталог\nживотных" as UC1
+  usecase "Подать заявку\nна усыновление" as UC2
+  usecase "Проверить анкету\nусыновителя" as UC3
+  usecase "Назначить встречу\nс животным" as UC4
+  usecase "Оформить передачу\nживотного" as UC5
+  usecase "Зарегистрировать\nживотное" as UC6
+  usecase "Вести медицинскую\nкарту" as UC7
+  usecase "Запланировать\nветеринарный осмотр" as UC8
+  usecase "Записаться\nна волонтерство" as UC9
+  usecase "Принять пожертвование" as UC10
+  usecase "Сформировать отчет\nпо животным и заявкам" as UC11
+  usecase "Управлять пользователями\nи правами доступа" as UC12
+}
+
+Visitor --> UC1
+Visitor --> UC10
+Adopter --> UC1
+Adopter --> UC2
+Adopter --> UC4
+Staff --> UC3
+Staff --> UC4
+Staff --> UC5
+Staff --> UC6
+Staff --> UC8
+Vet --> UC7
+Vet --> UC8
+Volunteer --> UC9
+Admin --> UC11
+Admin --> UC12
+Payment --> UC10
+
+UC2 ..> UC1 : <<include>>
+UC3 ..> UC2 : <<include>>
+UC5 ..> UC3 : <<include>>
+UC5 ..> UC4 : <<include>>
+UC8 ..> UC7 : <<include>>
+UC10 ..> Payment : <<include>>
+
+@enduml

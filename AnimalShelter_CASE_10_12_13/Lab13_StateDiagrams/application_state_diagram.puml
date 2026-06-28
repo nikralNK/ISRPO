@@ -1,0 +1,22 @@
+@startuml
+[*] --> Created : отправить анкету
+
+Created --> UnderReview : сотрудник открыл заявку
+UnderReview --> NeedClarification : данных недостаточно
+NeedClarification --> UnderReview : заявитель дополнил анкету
+
+UnderReview --> MeetingScheduled : анкета одобрена
+UnderReview --> Rejected : отказ по анкете
+
+MeetingScheduled --> MeetingCompleted : встреча состоялась
+MeetingScheduled --> Cancelled : встреча отменена
+
+MeetingCompleted --> Approved : решение положительное
+MeetingCompleted --> Rejected : решение отрицательное
+
+Approved --> Closed : животное передано
+Rejected --> Closed : заявка закрыта
+Cancelled --> Closed : заявка закрыта
+
+Closed --> [*]
+@enduml

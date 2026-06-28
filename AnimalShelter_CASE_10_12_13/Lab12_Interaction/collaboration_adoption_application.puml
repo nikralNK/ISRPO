@@ -1,0 +1,19 @@
+@startuml
+object "adopter:\nПотенциальный усыновитель" as Adopter
+object "ui:\nВеб-интерфейс" as UI
+object "appService:\nСервис заявок" as AppService
+object "animalDB:\nБД животных" as AnimalDB
+object "applicationDB:\nБД заявок" as ApplicationDB
+object "notify:\nСервис уведомлений" as Notify
+object "staff:\nСотрудник приюта" as Staff
+
+Adopter -- UI : 1. выбрать животное\n2. заполнить анкету
+UI -- AnimalDB : 1.1 получить карточку
+UI -- AppService : 2.1 создать заявку
+AppService -- AnimalDB : 2.2 проверить доступность
+AppService -- ApplicationDB : 2.3 сохранить заявку
+AppService -- Notify : 2.4 отправить уведомление
+Notify -- Staff : 2.5 сообщить о новой заявке
+Staff -- AppService : 3. открыть заявку
+AppService -- ApplicationDB : 3.1 получить данные заявки
+@enduml

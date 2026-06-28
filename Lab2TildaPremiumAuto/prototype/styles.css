@@ -1,0 +1,342 @@
+:root {
+  --dark: #0e1116;
+  --panel: #171b22;
+  --gold: #c9a45c;
+  --text: #ffffff;
+  --muted: #b9c0cc;
+  --light: #f5f2ec;
+  --ink: #15171c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--dark);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 74px;
+  padding: 0 42px;
+  background: rgba(14, 17, 22, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.header-button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: #111;
+  font-weight: 800;
+}
+
+.header-button {
+  min-height: 40px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  min-height: 720px;
+  padding: 86px 42px 70px;
+  gap: 40px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-copy {
+  max-width: 680px;
+}
+
+.label {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 22px;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.hero-copy p:not(.label) {
+  max-width: 590px;
+  color: var(--muted);
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: var(--text);
+}
+
+.hero-car {
+  min-height: 420px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(201, 164, 92, 0.2), transparent 34%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0)),
+    linear-gradient(15deg, transparent 35%, #29313d 36% 46%, transparent 47%),
+    linear-gradient(170deg, transparent 42%, #0a0c10 43% 64%, transparent 65%),
+    linear-gradient(135deg, #232a34, #0a0c10);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.hero-car::after {
+  content: "";
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: 80px;
+  height: 70px;
+  border-radius: 80px 90px 18px 18px;
+  background: linear-gradient(90deg, #11151b, #39424e 30%, #c9a45c 48%, #252b34 70%, #080a0d);
+  box-shadow: 0 28px 20px rgba(0, 0, 0, 0.36);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.features article {
+  padding: 34px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.features span {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.features h2 {
+  margin: 14px 0 10px;
+  font-size: 22px;
+}
+
+.features p,
+.car-body p,
+.selection p,
+.contacts p,
+.review-grid p,
+.steps p {
+  color: var(--muted);
+}
+
+.section {
+  padding: 86px 42px;
+}
+
+.section-heading {
+  max-width: 760px;
+  margin-bottom: 30px;
+}
+
+.section-heading h2,
+.selection h2,
+.contacts h2 {
+  font-size: 42px;
+  line-height: 1.1;
+}
+
+.cars,
+.review-grid,
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.car-card,
+.review-grid article,
+.steps article {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.car-image {
+  min-height: 240px;
+}
+
+.car-1 {
+  background: linear-gradient(135deg, #e8e3d9 0 20%, #7d858f 21% 48%, #252b33 49% 72%, #0b0e13 73%);
+}
+
+.car-2 {
+  background: linear-gradient(135deg, #111 0 24%, #26303a 25% 55%, #c9a45c 56% 62%, #0c0f14 63%);
+}
+
+.car-3 {
+  background: linear-gradient(135deg, #313741 0 28%, #852d24 29% 53%, #c9a45c 54% 58%, #11141a 59%);
+}
+
+.car-body {
+  padding: 22px;
+}
+
+.car-body h3 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.car-body strong {
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.selection,
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 44px;
+  align-items: center;
+  padding: 76px 42px;
+  background: var(--light);
+  color: var(--ink);
+}
+
+.selection p {
+  color: #5f6570;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+input {
+  min-height: 48px;
+  border: 1px solid #ddd5c8;
+  border-radius: 4px;
+  padding: 0 14px;
+  font: inherit;
+}
+
+button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 800;
+}
+
+.steps article {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+}
+
+.steps span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #111;
+  font-weight: 800;
+}
+
+.review-grid article {
+  padding: 24px;
+}
+
+.contacts {
+  background: #10141b;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .header,
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    margin-left: 0;
+  }
+
+  .hero,
+  .selection,
+  .contacts,
+  .features,
+  .cars,
+  .review-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+}

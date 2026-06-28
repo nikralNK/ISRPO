@@ -1,0 +1,37 @@
+@startuml
+actor "Потенциальный усыновитель" as Adopter
+boundary "Веб-интерфейс" as UI
+control "Сервис заявок" as AppService
+database "БД животных" as AnimalDB
+database "БД заявок" as ApplicationDB
+control "Сервис уведомлений" as Notify
+actor "Сотрудник приюта" as Staff
+
+Adopter -> UI: Выбрать животное
+UI -> AnimalDB: Получить карточку животного
+AnimalDB --> UI: Данные животного
+UI --> Adopter: Показать карточку
+
+Adopter -> UI: Заполнить анкету усыновителя
+UI -> AppService: Создать заявку
+AppService -> AnimalDB: Проверить доступность животного
+
+alt животное доступно
+  AnimalDB --> AppService: Статус "доступно"
+  AppService -> ApplicationDB: Сохранить заявку
+  ApplicationDB --> AppService: Номер заявки
+  AppService -> Notify: Отправить уведомление сотруднику
+  Notify -> Staff: Новая заявка на усыновление
+  AppService --> UI: Заявка принята
+  UI --> Adopter: Показать номер заявки
+else животное недоступно
+  AnimalDB --> AppService: Статус "зарезервировано/усыновлено"
+  AppService --> UI: Отказ в создании заявки
+  UI --> Adopter: Показать сообщение о недоступности
+end
+
+Staff -> AppService: Открыть заявку для проверки
+AppService -> ApplicationDB: Получить данные заявки
+ApplicationDB --> AppService: Анкета и выбранное животное
+AppService --> Staff: Показать заявку
+@enduml
